@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🍜 Bangkok Restaurant Intelligence Report</title>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #FDFCF8; --surface: #FFFFFF; --border: #F0EDE8;
+  --peach: #FFCBA4; --peach-light: #FFF0E6; --peach-mid: #FFB380;
+  --mint: #B5E5D8; --mint-light: #E8FAF5; --mint-mid: #7DD5BF;
+  --lavender: #C5B8F0; --lavender-light: #EDE8FF; --lavender-mid: #A08DE0;
+  --sky: #A8D8F0; --sky-light: #E5F4FF; --sky-mid: #6BB5E0;
+  --rose: #F5B8C8; --rose-light: #FFECF1; --rose-mid: #E87A99;
+  --yellow: #FFE4A0; --yellow-light: #FFF8E0; --yellow-mid: #F5C842;
+  --text: #3D3535; --text-muted: #8A7E7E; --text-light: #B8ADAD;
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.04);
+  --shadow: 0 8px 24px rgba(0,0,0,0.06);
+  --shadow-md: 0 12px 32px rgba(0,0,0,0.08);
+  --shadow-lg: 0 20px 48px rgba(0,0,0,0.10);
+  --radius-sm: 10px; --radius: 16px; --radius-lg: 24px; --radius-xl: 32px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Nunito', 'Prompt', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ── HERO HEADER ── */
+.hero {
+  background: linear-gradient(135deg, #FFF0E6 0%, #EDE8FF 40%, #E8FAF5 100%);
+  padding: 60px 24px 48px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 20% 50%, rgba(255,203,164,0.3) 0%, transparent 60%),
+              radial-gradient(ellipse at 80% 20%, rgba(197,184,240,0.3) 0%, transparent 60%),
+              radial-gradient(ellipse at 60% 80%, rgba(181,229,216,0.3) 0%, transparent 60%);
+  pointer-events: none;
+}
+.hero-inner { position: relative; max-width: 860px; margin: 0 auto; }
+.hero-badge {
+  display: inline-block;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  color: var(--text-muted);
+  font-size: 12px; font-weight: 700;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 6px 18px; border-radius: 100px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow-sm);
+}
+.hero h1 {
+  font-family: 'Prompt', sans-serif;
+  font-size: clamp(26px, 5vw, 44px);
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 10px;
+  line-height: 1.25;
+}
+.hero-sub {
+  font-size: 15px;
+  color: var(--text-muted);
+  margin-bottom: 36px;
+}
+
+/* Area Filter Buttons */
+.area-filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+.area-btn {
+  background: var(--surface);
+  border: 2px solid var(--border);
+  color: var(--text-muted);
+  font-family: 'Prompt', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 9px 22px;
+  border-radius: 100px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: var(--shadow-sm);
+}
+.area-btn:hover {
+  border-color: var(--lavender-mid);
+  color: var(--lavender-mid);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow);
+}
+.area-btn.active {
+  background: var(--lavender);
+  border-color: var(--lavender-mid);
+  color: #5840b0;
+  font-weight: 700;
+  box-shadow: 0 4px 16px rgba(160,141,224,0.35);
+  transform: translateY(-1px);
+}
+
+/* Scraping Button */
+.scraping-btn-wrap { margin-top: 8px; }
+.scraping-btn {
+  background: linear-gradient(135deg, #A08DE0, #7DD5BF);
+  color: #fff;
+  border: none;
+  font-family: 'Prompt', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 13px 36px;
+  border-radius: 100px;
+  cursor: pointer;
+  box-shadow: 0 6px 24px rgba(160,141,224,0.4);
+  transition: all 0.25s ease;
+  letter-spacing: 0.02em;
+  position: relative;
+  overflow: hidden;
+}
+.scraping-btn::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.15), transparent);
+  border-radius: inherit;
+}
+.scraping-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 32px rgba(160,141,224,0.5);
+}
+.scraping-btn:active { transform: translateY(0); }
+.scraping-spin {
+  display: none;
+  width: 16px; height: 16px;
+  border: 2px solid rgba(255,255,255,0.4);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  vertical-align: middle;
+  margin-right: 8px;
+}
+.scraping-btn.loading .scraping-spin { display: inline-block; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── STICKY NAV ── */
+.nav-sticky {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(253,252,248,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 24px;
+}
+.nav-inner {
+  max-width: 960px; margin: 0 auto;
+  display: flex; align-items: center; gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 12px 0;
+}
+.nav-inner::-webkit-scrollbar { display: none; }
+.nav-link {
+  white-space: nowrap;
+  font-size: 13px; font-weight: 600;
+  color: var(--text-muted);
+  text-decoration: none;
+  padding: 7px 16px;
+  border-radius: 100px;
+  transition: all 0.2s;
+}
+.nav-link:hover { color: var(--text); background: var(--border); }
+.nav-link.active {
+  background: var(--peach);
+  color: #b85c00;
+}
+
+/* ── SECTIONS SHARED ── */
+.section { padding: 80px 24px; }
+.section:nth-child(even) { background: var(--surface); }
+.section-inner { max-width: 960px; margin: 0 auto; }
+.section-header { text-align: center; margin-bottom: 48px; }
+.section-num {
+  display: inline-block;
+  font-size: 11px; font-weight: 800;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--text-muted);
+  background: var(--border);
+  padding: 4px 14px; border-radius: 100px;
+  margin-bottom: 12px;
+}
+.section-title {
+  font-family: 'Prompt', sans-serif;
+  font-size: clamp(22px, 3.5vw, 32px);
+  font-weight: 700; color: var(--text);
+  margin-bottom: 8px;
+}
+.section-desc { font-size: 15px; color: var(--text-muted); }
+
+/* ── DATASET SECTION ── */
+/* stat cards */
+.dataset-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 28px;
+}
+.stat-card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 20px 18px;
+  box-shadow: var(--shadow);
+  border: 1.5px solid var(--border);
+  text-align: center;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.stat-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+.stat-icon { font-size: 24px; margin-bottom: 6px; display: block; }
+.stat-value {
+  font-family: 'Prompt', sans-serif;
+  font-size: 26px; font-weight: 700;
+  color: var(--text); line-height: 1;
+  margin-bottom: 4px;
+}
+.stat-label { font-size: 12px; color: var(--text-muted); font-weight: 600; }
+
+/* search + toolbar */
+.dataset-toolbar {
+  display: flex; align-items: center; gap: 12px;
+  margin-bottom: 16px; flex-wrap: wrap;
+}
+.dataset-search-wrap {
+  flex: 1; min-width: 200px;
+  position: relative;
+}
+.dataset-search-icon {
+  position: absolute; left: 14px; top: 50%;
+  transform: translateY(-50%);
+  font-size: 15px; pointer-events: none;
+}
+.dataset-search {
+  width: 100%;
+  font-family: 'Prompt', 'Nunito', sans-serif;
+  font-size: 14px; color: var(--text);
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  padding: 11px 16px 11px 40px;
+  outline: none; transition: border-color 0.2s;
+}
+.dataset-search:focus {
+  border-color: var(--lavender-mid);
+  box-shadow: 0 0 0 3px rgba(197,184,240,0.18);
+}
+.dataset-count {
+  font-size: 13px; color: var(--text-muted); white-space: nowrap;
+  background: var(--border);
+  padding: 8px 16px; border-radius: 100px; font-weight: 600;
+}
+
+/* table */
+.table-wrap {
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+.ranking-table { width: 100%; border-collapse: collapse; }
+.ranking-table thead tr {
+  background: linear-gradient(135deg, var(--peach-light), var(--lavender-light));
+}
+.ranking-table thead th {
+  padding: 14px 18px;
+  text-align: left;
+  font-size: 11px; font-weight: 800;
+  letter-spacing: 0.09em; text-transform: uppercase;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+  cursor: pointer; user-select: none;
+}
+.ranking-table thead th:hover { color: var(--text); }
+.ranking-table thead th .sort-icon { margin-left: 4px; opacity: 0.4; }
+.ranking-table thead th.sorted .sort-icon { opacity: 1; color: var(--lavender-mid); }
+.ranking-table tbody tr {
+  border-bottom: 1px solid var(--border);
+  transition: background 0.15s;
+}
+.ranking-table tbody tr:last-child { border-bottom: none; }
+.ranking-table tbody tr:nth-child(even) { background: #FDFCF8; }
+.ranking-table tbody tr:hover { background: var(--lavender-light); }
+.ranking-table td {
+  padding: 13px 18px;
+  font-size: 14px;
+  vertical-align: middle;
+}
+.row-num {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 28px; height: 28px;
+  border-radius: 8px;
+  background: var(--border);
+  color: var(--text-muted);
+  font-size: 12px; font-weight: 800;
+}
+.restaurant-name { font-weight: 700; color: var(--text); display: block; }
+.restaurant-type { font-size: 12px; color: var(--text-muted); }
+.area-tag {
+  display: inline-block;
+  background: var(--lavender-light);
+  color: var(--lavender-mid);
+  font-size: 11px; font-weight: 700;
+  padding: 3px 10px; border-radius: 100px;
+}
+.score-pill {
+  display: inline-block;
+  background: linear-gradient(135deg, var(--mint), var(--sky));
+  color: #2a7a60;
+  font-weight: 800; font-size: 13px;
+  padding: 4px 12px; border-radius: 100px;
+}
+.price-tag { color: var(--text-muted); font-size: 13px; font-weight: 600; }
+.safety-badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 11px; font-weight: 700;
+  padding: 3px 10px; border-radius: 100px;
+}
+.safety-badge.high { background: var(--mint-light); color: #2a7a60; }
+.safety-badge.mid  { background: var(--yellow-light); color: #9a7d00; }
+.safety-badge.low  { background: var(--rose-light); color: #c0325a; }
+.safety-dot {
+  width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0;
+}
+.safety-dot.high { background: #7DD5BF; }
+.safety-dot.mid  { background: #F5C842; }
+.safety-dot.low  { background: #F5B8C8; }
+.score-bar-cell { min-width: 100px; }
+.score-bar-bg {
+  height: 6px; background: var(--border);
+  border-radius: 100px; overflow: hidden; margin-top: 4px;
+}
+.score-bar-fill {
+  height: 100%; border-radius: 100px;
+  background: linear-gradient(90deg, var(--mint-mid), var(--sky-mid));
+}
+.table-footer {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 18px;
+  border-top: 1px solid var(--border);
+  font-size: 12px; color: var(--text-muted);
+}
+.no-results {
+  text-align: center; padding: 48px 24px;
+  color: var(--text-muted); font-size: 14px;
+}
+.no-results-icon { font-size: 36px; display: block; margin-bottom: 8px; }
+
+/* ── SCENARIO SECTION ── */
+.scenario-buttons {
+  display: flex; flex-wrap: wrap;
+  justify-content: center; gap: 10px;
+  margin-bottom: 40px;
+}
+.scenario-btn {
+  background: var(--surface);
+  border: 2px solid var(--border);
+  color: var(--text-muted);
+  font-family: 'Prompt', sans-serif;
+  font-size: 14px; font-weight: 500;
+  padding: 10px 24px;
+  border-radius: 100px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: var(--shadow-sm);
+}
+.scenario-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+  border-color: var(--mint-mid);
+  color: var(--text);
+}
+.scenario-btn.active {
+  color: #fff;
+  border-color: transparent;
+  font-weight: 700;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+.scenario-btn[data-scenario="safe"].active { background: linear-gradient(135deg, #7DD5BF, #A8D8F0); }
+.scenario-btn[data-scenario="budget"].active { background: linear-gradient(135deg, #F5C842, #FFB380); }
+.scenario-btn[data-scenario="quick"].active { background: linear-gradient(135deg, #F5B8C8, #FFCBA4); }
+.scenario-btn[data-scenario="meeting"].active { background: linear-gradient(135deg, #C5B8F0, #A8D8F0); }
+.scenario-btn[data-scenario="team"].active { background: linear-gradient(135deg, #B5E5D8, #C5B8F0); }
+
+.scenario-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+  transition: opacity 0.2s;
+}
+.scenario-card {
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  box-shadow: var(--shadow);
+  border: 1.5px solid var(--border);
+  position: relative;
+  overflow: hidden;
+}
+.scenario-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 4px;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+.scenario-card.rank-1::before { background: linear-gradient(90deg, var(--yellow-mid), var(--peach-mid)); }
+.scenario-card.rank-2::before { background: linear-gradient(90deg, var(--mint-mid), var(--sky-mid)); }
+.scenario-card.rank-3::before { background: linear-gradient(90deg, var(--lavender-mid), var(--rose-mid)); }
+.scenario-card-rank { font-size: 28px; margin-bottom: 10px; }
+.scenario-card-name {
+  font-family: 'Prompt', sans-serif;
+  font-size: 18px; font-weight: 700;
+  color: var(--text); margin-bottom: 4px;
+}
+.scenario-card-type { font-size: 13px; color: var(--text-muted); margin-bottom: 16px; }
+.scenario-card-reason {
+  font-size: 14px; color: var(--text);
+  line-height: 1.7; margin-bottom: 16px;
+  padding: 12px 14px;
+  background: var(--bg);
+  border-radius: var(--radius-sm);
+}
+.scenario-meta { display: flex; flex-wrap: wrap; gap: 8px; }
+.scenario-tag {
+  font-size: 12px; font-weight: 700;
+  padding: 4px 12px; border-radius: 100px;
+}
+.tag-price { background: var(--yellow-light); color: #9a7d00; }
+.tag-time { background: var(--mint-light); color: #2a7a60; }
+.tag-area { background: var(--lavender-light); color: #5840b0; }
+
+/* ── AI ASK BOX ── */
+.ai-ask-wrap { max-width: 700px; margin: 0 auto; }
+.ai-ask-card {
+  background: var(--surface);
+  border-radius: var(--radius-xl);
+  padding: 40px 36px;
+  box-shadow: var(--shadow-lg);
+  border: 1.5px solid var(--border);
+  text-align: center;
+}
+.ai-icon {
+  font-size: 52px; margin-bottom: 16px; display: block;
+  animation: float 3s ease-in-out infinite;
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+.ai-ask-title {
+  font-family: 'Prompt', sans-serif;
+  font-size: 22px; font-weight: 700;
+  color: var(--text); margin-bottom: 6px;
+}
+.ai-ask-sub { font-size: 14px; color: var(--text-muted); margin-bottom: 28px; }
+.ai-input-row { display: flex; gap: 10px; margin-bottom: 20px; }
+.ai-textarea {
+  flex: 1;
+  font-family: 'Prompt', 'Nunito', sans-serif;
+  font-size: 14px; color: var(--text);
+  background: var(--bg);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 18px;
+  resize: none; min-height: 56px; max-height: 120px;
+  line-height: 1.5; transition: border-color 0.2s; outline: none;
+}
+.ai-textarea:focus {
+  border-color: var(--lavender-mid);
+  box-shadow: 0 0 0 3px rgba(197,184,240,0.2);
+}
+.ai-send-btn {
+  flex-shrink: 0;
+  width: 52px; height: 52px;
+  border-radius: var(--radius);
+  border: none;
+  background: linear-gradient(135deg, var(--lavender-mid), var(--mint-mid));
+  color: #fff; font-size: 20px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: var(--shadow); transition: all 0.2s;
+}
+.ai-send-btn:hover { transform: scale(1.08); box-shadow: var(--shadow-md); }
+.ai-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.ai-chip {
+  background: var(--lavender-light);
+  color: var(--lavender-mid);
+  border: 1.5px solid var(--lavender);
+  font-size: 12px; font-weight: 600;
+  padding: 6px 16px; border-radius: 100px;
+  cursor: pointer; transition: all 0.18s;
+}
+.ai-chip:hover {
+  background: var(--lavender); color: #5840b0;
+  transform: translateY(-1px); box-shadow: var(--shadow-sm);
+}
+.ai-response-box {
+  display: none; margin-top: 20px;
+  background: var(--bg);
+  border-radius: var(--radius);
+  padding: 18px 20px; text-align: left;
+  font-size: 14px; color: var(--text); line-height: 1.8;
+  border: 1px solid var(--border);
+  animation: fadeIn 0.3s ease;
+}
+@keyframes fadeIn { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:translateY(0); } }
+.ai-response-box.visible { display: block; }
+
+/* ── HUMAN REVIEW QUEUE ── */
+.review-queue { display: flex; flex-direction: column; gap: 16px; }
+.review-item {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  box-shadow: var(--shadow);
+  border: 1.5px solid var(--border);
+  display: flex; align-items: center; gap: 20px;
+  transition: box-shadow 0.2s;
+}
+.review-item:hover { box-shadow: var(--shadow-md); }
+.review-emoji { font-size: 32px; flex-shrink: 0; }
+.review-info { flex: 1; min-width: 0; }
+.review-name {
+  font-family: 'Prompt', sans-serif;
+  font-size: 16px; font-weight: 700;
+  color: var(--text); margin-bottom: 3px;
+}
+.review-reason { font-size: 13px; color: var(--text-muted); margin-bottom: 10px; }
+.confidence-row { display: flex; align-items: center; gap: 10px; }
+.confidence-label { font-size: 12px; color: var(--text-muted); flex-shrink: 0; }
+.confidence-bar-bg {
+  flex: 1; height: 6px;
+  background: var(--border);
+  border-radius: 100px; overflow: hidden;
+}
+.confidence-bar-fill { height: 100%; border-radius: 100px; }
+.confidence-val { font-size: 12px; font-weight: 700; flex-shrink: 0; }
+.review-status {
+  font-size: 11px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
+  padding: 4px 12px; border-radius: 100px; flex-shrink: 0;
+}
+.status-pending { background: var(--yellow-light); color: #9a7d00; }
+.status-flagged { background: var(--rose-light); color: #c0325a; }
+.status-approved { background: var(--mint-light); color: #2a7a60; }
+.review-actions { display: flex; gap: 8px; flex-shrink: 0; }
+.action-btn {
+  font-size: 12px; font-weight: 700;
+  padding: 7px 16px; border-radius: var(--radius-sm);
+  border: none; cursor: pointer; transition: all 0.18s;
+}
+.btn-approve { background: var(--mint-light); color: #2a7a60; }
+.btn-approve:hover { background: var(--mint); transform: translateY(-1px); }
+.btn-edit { background: var(--yellow-light); color: #9a7d00; }
+.btn-edit:hover { background: var(--yellow); transform: translateY(-1px); }
+.btn-delete { background: var(--rose-light); color: #c0325a; }
+.btn-delete:hover { background: var(--rose); transform: translateY(-1px); }
+
+/* ── COMPARISON ── */
+.compare-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+}
+.compare-card {
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  border: 1.5px solid var(--border);
+}
+.compare-header {
+  padding: 24px 24px 16px;
+  text-align: center;
+  border-bottom: 1px solid var(--border);
+}
+.compare-emoji { font-size: 36px; display: block; margin-bottom: 8px; }
+.compare-name {
+  font-family: 'Prompt', sans-serif;
+  font-size: 17px; font-weight: 700;
+  color: var(--text); margin-bottom: 4px;
+}
+.compare-score-big {
+  font-size: 28px; font-weight: 800;
+  background: linear-gradient(135deg, var(--mint-mid), var(--sky-mid));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.compare-body { padding: 20px 24px; }
+.compare-row {
+  display: flex; align-items: flex-start; gap: 10px;
+  font-size: 13px; margin-bottom: 10px; line-height: 1.5;
+}
+.compare-row:last-child { margin-bottom: 0; }
+.compare-row .icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--text);
+  color: rgba(255,255,255,0.5);
+  text-align: center;
+  padding: 40px 24px;
+  font-size: 13px;
+}
+footer strong { color: rgba(255,255,255,0.85); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  .dataset-stats { grid-template-columns: repeat(2, 1fr); }
+  /* hide Score Bar and Price columns on tablet */
+  .ranking-table thead th:nth-child(6),
+  .ranking-table td:nth-child(6) { display: none; }
+}
+@media (max-width: 640px) {
+  .hero { padding: 40px 16px 36px; }
+  .section { padding: 56px 16px; }
+  .ai-ask-card { padding: 28px 20px; }
+  .review-item { flex-direction: column; align-items: flex-start; }
+  .review-actions { width: 100%; }
+  .action-btn { flex: 1; text-align: center; }
+  .dataset-stats { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .stat-value { font-size: 22px; }
+  /* hide Price and Score Bar on mobile */
+  .ranking-table thead th:nth-child(5),
+  .ranking-table td:nth-child(5),
+  .ranking-table thead th:nth-child(6),
+  .ranking-table td:nth-child(6) { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- HERO HEADER -->
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">🍜 Bangkok Food Intelligence · 2024</div>
+    <h1>Restaurant Data Analysis<br>รายงานวิเคราะห์ร้านอาหาร</h1>
+    <p class="hero-sub">AI-powered ranking · 5 Bangkok areas · Scraped &amp; scored automatically</p>
+
+    <div class="area-filters">
+<button class="area-btn" data-area="siam">สยาม</button>
+      <button class="area-btn" data-area="ari">อารีย์</button>
+      <button class="area-btn" data-area="thonglor">ทองหล่อ</button>
+      <button class="area-btn" data-area="asok">อโศก</button>
+      <button class="area-btn" data-area="phromphong">พร้อมพงษ์</button>
+    </div>
+
+    <div class="scraping-btn-wrap">
+      <button class="scraping-btn" id="scrapingBtn">
+        <span class="scraping-spin"></span>
+        <span class="scraping-label">🕷️ เริ่ม Scraping ข้อมูลใหม่</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- STICKY NAV -->
+<nav class="nav-sticky">
+  <div class="nav-inner">
+    <a class="nav-link" href="#ranking">📂 Dataset</a>
+    <a class="nav-link" href="#scenario">🎯 Scenario</a>
+    <a class="nav-link" href="#ai-ask">🤖 ถาม AI</a>
+    <a class="nav-link" href="#review-queue">👁️ Review Queue</a>
+    <a class="nav-link" href="#compare">⚖️ เปรียบเทียบ</a>
+  </div>
+</nav>
+
+<!-- SECTION: RESTAURANT DATASET -->
+<section class="section" id="ranking">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-num">Section 01</div>
+      <h2 class="section-title">📂 Restaurant Dataset</h2>
+      <p class="section-desc">ข้อมูลดิบที่รวบรวมได้ · ค้นหา กรอง และเรียงลำดับได้</p>
+    </div>
+
+    <!-- Stat summary cards -->
+    <div class="dataset-stats" id="datasetStats">
+      <div class="stat-card">
+        <span class="stat-icon">🍽️</span>
+        <div class="stat-value" id="statTotal">10</div>
+        <div class="stat-label">Total Records</div>
+      </div>
+      <div class="stat-card">
+        <span class="stat-icon">📍</span>
+        <div class="stat-value">5</div>
+        <div class="stat-label">Areas Covered</div>
+      </div>
+      <div class="stat-card">
+        <span class="stat-icon">⭐</span>
+        <div class="stat-value" id="statAvgScore">86.3</div>
+        <div class="stat-label">Avg Score</div>
+      </div>
+      <div class="stat-card">
+        <span class="stat-icon">💰</span>
+        <div class="stat-value" id="statAvgPrice">185฿</div>
+        <div class="stat-label">Avg Price / Person</div>
+      </div>
+    </div>
+
+    <!-- Toolbar -->
+    <div class="dataset-toolbar">
+      <div class="dataset-search-wrap">
+        <span class="dataset-search-icon">🔍</span>
+        <input class="dataset-search" id="datasetSearch" type="text" placeholder="ค้นหาชื่อร้าน หรือประเภทอาหาร...">
+      </div>
+      <div class="dataset-count" id="datasetCount">แสดง 10 จาก 10 รายการ</div>
+    </div>
+
+    <!-- Table -->
+    <div class="table-wrap">
+      <table class="ranking-table">
+        <thead>
+          <tr>
+            <th data-col="rank">#<span class="sort-icon">↕</span></th>
+            <th data-col="name">ร้านอาหาร<span class="sort-icon">↕</span></th>
+            <th data-col="area">โซน<span class="sort-icon">↕</span></th>
+            <th data-col="score">คะแนน<span class="sort-icon">↕</span></th>
+            <th data-col="price">ราคา/คน<span class="sort-icon">↕</span></th>
+            <th data-col="safety">ความปลอดภัย<span class="sort-icon">↕</span></th>
+          </tr>
+        </thead>
+        <tbody id="rankingBody"></tbody>
+      </table>
+      <div class="table-footer">
+        <span id="tableFooterNote">* คะแนนเต็ม 100 · ข้อมูลจาก Google Maps, Wongnai, Pantip · อัปเดต มิ.ย. 2567</span>
+        <span id="tableFooterCount" style="font-weight:700;color:var(--text)"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION: SCENARIO -->
+<section class="section" id="scenario">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-num">Section 02</div>
+      <h2 class="section-title">🎯 เลือกตามสถานการณ์</h2>
+      <p class="section-desc">กดเลือก scenario แล้วดูคำแนะนำร้านที่เหมาะสมที่สุด</p>
+    </div>
+    <div class="scenario-buttons">
+      <button class="scenario-btn active" data-scenario="safe">🛡️ ปลอดภัยสุด</button>
+      <button class="scenario-btn" data-scenario="budget">💰 ประหยัด</button>
+      <button class="scenario-btn" data-scenario="quick">⚡ รีบกิน</button>
+      <button class="scenario-btn" data-scenario="meeting">💼 คุยงานได้</button>
+      <button class="scenario-btn" data-scenario="team">👥 ทีม 8-12 คน</button>
+    </div>
+    <div class="scenario-cards" id="scenarioCards"></div>
+  </div>
+</section>
+
+<!-- SECTION: AI ASK BOX -->
+<section class="section" id="ai-ask">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-num">Section 03</div>
+      <h2 class="section-title">🤖 ถามผู้ช่วย AI</h2>
+      <p class="section-desc">ถามคำถามเกี่ยวกับร้านอาหาร · ข้อมูล · การแนะนำ</p>
+    </div>
+    <div class="ai-ask-wrap">
+      <div class="ai-ask-card">
+        <span class="ai-icon">🤖</span>
+        <div class="ai-ask-title">สอบถามข้อมูลร้านอาหาร</div>
+        <div class="ai-ask-sub">พิมพ์คำถาม หรือเลือกจาก suggested questions ด้านล่าง</div>
+        <div class="ai-input-row">
+          <textarea class="ai-textarea" id="aiInput" rows="1" placeholder="เช่น ร้านไหนเหมาะกับการประชุม 10 คน ย่านอโศก?"></textarea>
+          <button class="ai-send-btn" id="aiSendBtn" title="ส่งคำถาม">➤</button>
+        </div>
+        <div class="ai-chips">
+          <span class="ai-chip" data-q="ร้านอาหารอันดับ 1 ปลอดภัยที่สุดในย่านสยามคือร้านไหน?">🥇 อันดับ 1 สยาม</span>
+          <span class="ai-chip" data-q="มีร้านไหนราคาไม่เกิน 150 บาทบ้าง?">💰 ราคาประหยัด</span>
+          <span class="ai-chip" data-q="ร้านไหนเหมาะกับการนัดประชุมทีมงาน?">💼 คุยงานได้</span>
+          <span class="ai-chip" data-q="ร้านที่เสิร์ฟเร็วที่สุดอยู่ที่ไหน?">⚡ เสิร์ฟเร็ว</span>
+          <span class="ai-chip" data-q="ร้านไหนรองรับกลุ่มใหญ่ได้บ้าง?">👥 กลุ่มใหญ่</span>
+        </div>
+        <div class="ai-response-box" id="aiResponseBox"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION: HUMAN REVIEW QUEUE -->
+<section class="section" id="review-queue">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-num">Section 04</div>
+      <h2 class="section-title">👁️ Human Review Queue</h2>
+      <p class="section-desc">รายการร้านที่ AI ไม่มั่นใจ · ต้องการการตรวจสอบจากมนุษย์</p>
+    </div>
+    <div class="review-queue" id="reviewQueue"></div>
+  </div>
+</section>
+
+<!-- SECTION: COMPARISON -->
+<section class="section" id="compare">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-num">Section 05</div>
+      <h2 class="section-title">⚖️ เปรียบเทียบ Top 3</h2>
+      <p class="section-desc">วิเคราะห์จุดเด่น-จุดด้อย ของ 3 ร้านอันดับสูงสุด</p>
+    </div>
+    <div class="compare-grid">
+      <div class="compare-card">
+        <div class="compare-header" style="background: linear-gradient(135deg, #FFF8E0, #FFF0E6);">
+          <span class="compare-emoji">👑</span>
+          <div class="compare-name">Baan Somtum</div>
+          <div class="compare-score-big">94.2</div>
+        </div>
+        <div class="compare-body">
+          <div class="compare-row"><span class="icon">✅</span><span>มาตรฐานสุขอนามัยระดับ A · ผ่านการตรวจสอบล่าสุด</span></div>
+          <div class="compare-row"><span class="icon">✅</span><span>รีวิว Google 4.8★ จาก 1,200+ ความคิดเห็น</span></div>
+          <div class="compare-row"><span class="icon">✅</span><span>ราคาสมเหตุสมผล เฉลี่ย 180฿/คน</span></div>
+          <div class="compare-row"><span class="icon">⚠️</span><span>ที่นั่งจำกัด รอคิวนาน ช่วง 12:00-13:00</span></div>
+          <div class="compare-row"><span class="icon">⚠️</span><span>ไม่มีที่จอดรถส่วนตัว</span></div>
+        </div>
+      </div>
+      <div class="compare-card">
+        <div class="compare-header" style="background: linear-gradient(135deg, #E8FAF5, #E5F4FF);">
+          <span class="compare-emoji">🥈</span>
+          <div class="compare-name">The Local Kitchen</div>
+          <div class="compare-score-big">91.7</div>
+        </div>
+        <div class="compare-body">
+          <div class="compare-row"><span class="icon">✅</span><span>ห้องแอร์เย็น บรรยากาศเงียบ เหมาะคุยงาน</span></div>
+          <div class="compare-row"><span class="icon">✅</span><span>รองรับกลุ่มใหญ่สูงสุด 40 คน มีห้องส่วนตัว</span></div>
+          <div class="compare-row"><span class="icon">✅</span><span>เสิร์ฟเร็ว เฉลี่ยไม่เกิน 12 นาที</span></div>
+          <div class="compare-row"><span class="icon">⚠️</span><span>ราคาสูงกว่าเฉลี่ย 320฿/คน</span></div>
+          <div class="compare-row"><span class="icon">⚠️</span><span>ต้องจองล่วงหน้าสำหรับกลุ่มใหญ่</span></div>
+        </div>
+      </div>
+      <div class="compare-card">
+        <div class="compare-header" style="background: linear-gradient(135deg, #EDE8FF, #FFECF1);">
+          <span class="compare-emoji">🥉</span>
+          <div class="compare-name">Street Gourmet BKK</div>
+          <div class="compare-score-big">89.3</div>
+        </div>
+        <div class="compare-body">
+          <div class="compare-row"><span class="icon">✅</span><span>ราคาประหยัดที่สุด เฉลี่ย 95฿/คน</span></div>
+          <div class="compare-row"><span class="icon">✅</span><span>เปิดตลอด 24 ชม. เหมาะทุกเวลา</span></div>
+          <div class="compare-row"><span class="icon">✅</span><span>เมนูหลากหลาย 60+ รายการ</span></div>
+          <div class="compare-row"><span class="icon">⚠️</span><span>บรรยากาศเสียงดัง ไม่เหมาะคุยงาน</span></div>
+          <div class="compare-row"><span class="icon">⚠️</span><span>ที่นั่งน้อย ต้องยืนรอบางช่วง</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <strong>🍜 Bangkok Restaurant Intelligence</strong><br>
+  สร้างโดย AI Pipeline · ข้อมูลจาก Google Maps, Wongnai, Pantip<br>
+  <span style="font-size:11px; margin-top:6px; display:block;">อัปเดตล่าสุด: มิถุนายน 2567 · เพื่อการศึกษาและวิจัยเท่านั้น</span>
+</footer>
+
+<script>
+const restaurants = [
+  { rank:1,  name:'Baan Somtum',         type:'อาหารอีสาน',         area:'siam',        areaLabel:'สยาม',      score:94.2, price:180, safety:'high' },
+  { rank:2,  name:'The Local Kitchen',   type:'อาหารไทย Fusion',    area:'asok',        areaLabel:'อโศก',      score:91.7, price:320, safety:'high' },
+  { rank:3,  name:'Street Gourmet BKK',  type:'อาหารตามสั่ง',       area:'ari',         areaLabel:'อารีย์',    score:89.3, price:95,  safety:'mid'  },
+  { rank:4,  name:'Aree Noodle House',   type:'ก๋วยเตี๋ยว',         area:'ari',         areaLabel:'อารีย์',    score:87.1, price:120, safety:'high' },
+  { rank:5,  name:'Thonglor Bistro',     type:'คาเฟ่-อาหาร',        area:'thonglor',    areaLabel:'ทองหล่อ',   score:86.8, price:280, safety:'high' },
+  { rank:6,  name:'Phromphong Eats',     type:'อาหารญี่ปุ่น-ไทย',   area:'phromphong',  areaLabel:'พร้อมพงษ์', score:85.4, price:240, safety:'mid'  },
+  { rank:7,  name:'Siam Street Food',    type:'สตรีทฟู้ด',          area:'siam',        areaLabel:'สยาม',      score:84.2, price:80,  safety:'mid'  },
+  { rank:8,  name:'Asok Garden Café',    type:'คาเฟ่',              area:'asok',        areaLabel:'อโศก',      score:82.9, price:200, safety:'high' },
+  { rank:9,  name:'TL Ramen Lab',        type:'ราเมน',              area:'thonglor',    areaLabel:'ทองหล่อ',   score:81.5, price:220, safety:'high' },
+  { rank:10, name:'PP Market Corner',    type:'อาหารตามสั่ง',       area:'phromphong',  areaLabel:'พร้อมพงษ์', score:79.8, price:110, safety:'low'  },
+];
+
+const scenarioData = {
+  safe: [
+    { name:'Baan Somtum', type:'อาหารอีสาน', area:'สยาม', price:'180฿', time:'15 นาที', reason:'ผ่านมาตรฐาน อย. ระดับ A · วัตถุดิบสดใหม่ทุกวัน · รีวิวสุขอนามัยดีที่สุดในโซน', rank:'🥇' },
+    { name:'The Local Kitchen', type:'อาหารไทย Fusion', area:'อโศก', price:'320฿', time:'12 นาที', reason:'ครัวปิด สะอาด · พนักงานผ่านการอบรม Food Safety · ใบรับรองสุขอนามัยปี 2567', rank:'🥈' },
+    { name:'Asok Garden Café', type:'คาเฟ่', area:'อโศก', price:'200฿', time:'10 นาที', reason:'ใช้วัตถุดิบออร์แกนิก · น้ำดื่มกรองระบบ RO · ประเมินสุขอนามัยล่าสุดได้ A+', rank:'🥉' },
+  ],
+  budget: [
+    { name:'Siam Street Food', type:'สตรีทฟู้ด', area:'สยาม', price:'80฿', time:'8 นาที', reason:'ราคาต่ำที่สุดในรายการ · เมนูหลากหลายให้เลือก · อาหารปรุงสดทุกจาน', rank:'🥇' },
+    { name:'Street Gourmet BKK', type:'อาหารตามสั่ง', area:'อารีย์', price:'95฿', time:'10 นาที', reason:'อร่อยคุ้มราคา · portion ใหญ่ · เปิด 24 ชม.', rank:'🥈' },
+    { name:'PP Market Corner', type:'อาหารตามสั่ง', area:'พร้อมพงษ์', price:'110฿', time:'7 นาที', reason:'ราคาประหยัด · ใกล้รถไฟฟ้า BTS · เหมาะมื้อเที่ยงด่วน', rank:'🥉' },
+  ],
+  quick: [
+    { name:'PP Market Corner', type:'อาหารตามสั่ง', area:'พร้อมพงษ์', price:'110฿', time:'7 นาที', reason:'เสิร์ฟเร็วที่สุด เฉลี่ย 7 นาที · มีเคาน์เตอร์รับออเดอร์หลายจุด · ไม่มีคิว', rank:'🥇' },
+    { name:'Siam Street Food', type:'สตรีทฟู้ด', area:'สยาม', price:'80฿', time:'8 นาที', reason:'ออเดอร์เร็ว · ที่นั่งหมุนเวียนเร็ว · เหมาะพักเที่ยงสั้น', rank:'🥈' },
+    { name:'Asok Garden Café', type:'คาเฟ่', area:'อโศก', price:'200฿', time:'10 นาที', reason:'ระบบสั่งผ่าน QR code · ครัวแยกตามประเภทอาหาร · รอไม่เกิน 10 นาที', rank:'🥉' },
+  ],
+  meeting: [
+    { name:'The Local Kitchen', type:'อาหารไทย Fusion', area:'อโศก', price:'320฿', time:'12 นาที', reason:'มีห้องส่วนตัว · wifi เร็ว · บรรยากาศเงียบ เสียงรบกวนน้อย · plug ทุกโต๊ะ', rank:'🥇' },
+    { name:'Thonglor Bistro', type:'คาเฟ่-อาหาร', area:'ทองหล่อ', price:'280฿', time:'15 นาที', reason:'บรรยากาศทันสมัย · มีพื้นที่นั่งทำงาน · จอภาพให้ยืม · กาแฟดี', rank:'🥈' },
+    { name:'Asok Garden Café', type:'คาเฟ่', area:'อโศก', price:'200฿', time:'10 นาที', reason:'เงียบสงบ · ที่จอดรถ · จุได้ถึง 30 คน · บรรยากาศดี', rank:'🥉' },
+  ],
+  team: [
+    { name:'The Local Kitchen', type:'อาหารไทย Fusion', area:'อโศก', price:'320฿', time:'12 นาที', reason:'รองรับได้สูงสุด 40 คน · มีเมนูแพ็กเกจกลุ่ม · สั่งล่วงหน้าได้ผ่านเว็บ', rank:'🥇' },
+    { name:'Thonglor Bistro', type:'คาเฟ่-อาหาร', area:'ทองหล่อ', price:'280฿', time:'15 นาที', reason:'พื้นที่ใหญ่ รองรับ 35 คน · โต๊ะยาว · จัดเลี้ยงได้ · ที่จอดรถเพียงพอ', rank:'🥈' },
+    { name:'Baan Somtum', type:'อาหารอีสาน', area:'สยาม', price:'180฿', time:'15 นาที', reason:'ราคาดีสำหรับกลุ่ม · อาหารแซ่บ · โต๊ะร่วมได้ถึง 20 คน', rank:'🥉' },
+  ],
+};
+
+const reviewItems = [
+  { emoji:'🍣', name:'Sakura Sushi Express', reason:'ข้อมูลราคาขัดแย้งกันระหว่าง Wongnai และ Google Maps · AI confidence ต่ำ', confidence:42, status:'flagged' },
+  { emoji:'🍲', name:'Mama Home Cooking', reason:'รูปภาพในรีวิวไม่ตรงกับเมนูที่ระบุ · อาจเป็นร้านอื่น', confidence:58, status:'pending' },
+  { emoji:'☕', name:'Roast & Bloom Café', reason:'ที่อยู่ใน Google Maps ไม่ตรงกับ Wongnai · เปิด-ปิดไม่แน่นอน', confidence:35, status:'flagged' },
+  { emoji:'🍛', name:'Khao Gaeng Jay Oh', reason:'รีวิวใหม่ล่าสุดแย่ลงมาก แต่คะแนนเก่ายังสูง · ต้องตรวจสอบปัจจุบัน', confidence:61, status:'pending' },
+  { emoji:'🌮', name:'BKK Taco Lab', reason:'เพิ่งเปิดใหม่ ข้อมูลน้อยเกินไป · ยังไม่มีรีวิวเพียงพอ', confidence:29, status:'pending' },
+];
+
+/* ── Dataset state ── */
+let currentFilter = 'all';
+let currentSearch = '';
+let sortCol = 'rank';
+let sortDir = 1;
+
+function getFiltered() {
+  let list = currentFilter === 'all' ? restaurants : restaurants.filter(r => r.area === currentFilter);
+  if (currentSearch) {
+    const q = currentSearch.toLowerCase();
+    list = list.filter(r => r.name.toLowerCase().includes(q) || r.type.toLowerCase().includes(q));
+  }
+  list = [...list].sort((a, b) => {
+    const av = a[sortCol], bv = b[sortCol];
+    if (typeof av === 'string') return av.localeCompare(bv, 'th') * sortDir;
+    return (av - bv) * sortDir;
+  });
+  return list;
+}
+
+function updateStats(list) {
+  document.getElementById('statTotal').textContent = list.length;
+  const avg = s => list.length ? Math.round(list.reduce((a,r) => a + r[s], 0) / list.length * 10) / 10 : 0;
+  document.getElementById('statAvgScore').textContent = avg('score');
+  document.getElementById('statAvgPrice').textContent = Math.round(avg('price')) + '฿';
+  const total = (currentFilter === 'all' && !currentSearch) ? restaurants.length : restaurants.length;
+  document.getElementById('datasetCount').textContent = `แสดง ${list.length} จาก ${total} รายการ`;
+  document.getElementById('tableFooterCount').textContent = list.length + ' records';
+}
+
+function renderTable(filter) {
+  if (filter !== undefined) currentFilter = filter;
+  const list = getFiltered();
+  const body = document.getElementById('rankingBody');
+  const safetyLabel = { high:'ปลอดภัยสูง', mid:'ปานกลาง', low:'ต่ำ' };
+
+  if (!list.length) {
+    body.innerHTML = `<tr><td colspan="6"><div class="no-results"><span class="no-results-icon">🔎</span>ไม่พบร้านที่ค้นหา · ลองเปลี่ยนคำค้นหาหรือตัวกรอง</div></td></tr>`;
+    updateStats(list);
+    return;
+  }
+
+  body.innerHTML = list.map((r, i) => `<tr>
+    <td><span class="row-num">${r.rank}</span></td>
+    <td><span class="restaurant-name">${r.name}</span><span class="restaurant-type">${r.type}</span></td>
+    <td><span class="area-tag">${r.areaLabel}</span></td>
+    <td class="score-bar-cell">
+      <span class="score-pill">${r.score}</span>
+      <div class="score-bar-bg"><div class="score-bar-fill" style="width:${r.score}%"></div></div>
+    </td>
+    <td class="price-tag">~${r.price}฿</td>
+    <td><span class="safety-badge ${r.safety}"><span class="safety-dot ${r.safety}"></span>${safetyLabel[r.safety]}</span></td>
+  </tr>`).join('');
+  updateStats(list);
+
+  // re-apply active sort header
+  document.querySelectorAll('.ranking-table thead th').forEach(th => {
+    th.classList.toggle('sorted', th.dataset.col === sortCol);
+    const icon = th.querySelector('.sort-icon');
+    if (icon) icon.textContent = th.dataset.col === sortCol ? (sortDir === 1 ? '↑' : '↓') : '↕';
+  });
+}
+
+// Column sort
+document.querySelectorAll('.ranking-table thead th[data-col]').forEach(th => {
+  th.addEventListener('click', () => {
+    if (sortCol === th.dataset.col) sortDir *= -1;
+    else { sortCol = th.dataset.col; sortDir = 1; }
+    renderTable();
+  });
+});
+
+// Search
+document.getElementById('datasetSearch').addEventListener('input', e => {
+  currentSearch = e.target.value.trim();
+  renderTable();
+});
+
+function renderScenario(scenario) {
+  const cards = document.getElementById('scenarioCards');
+  const data = scenarioData[scenario];
+  const rankClass = ['rank-1','rank-2','rank-3'];
+  cards.style.opacity = '0';
+  setTimeout(() => {
+    cards.innerHTML = data.map((r, i) => `
+      <div class="scenario-card ${rankClass[i]}">
+        <div class="scenario-card-rank">${r.rank}</div>
+        <div class="scenario-card-name">${r.name}</div>
+        <div class="scenario-card-type">${r.type}</div>
+        <div class="scenario-card-reason">${r.reason}</div>
+        <div class="scenario-meta">
+          <span class="scenario-tag tag-price">💰 ${r.price}</span>
+          <span class="scenario-tag tag-time">⏱ ${r.time}</span>
+          <span class="scenario-tag tag-area">📍 ${r.area}</span>
+        </div>
+      </div>`).join('');
+    cards.style.transition = 'opacity 0.3s ease';
+    cards.style.opacity = '1';
+  }, 180);
+}
+
+function renderReviewQueue() {
+  const queue = document.getElementById('reviewQueue');
+  queue.innerHTML = reviewItems.map((item, idx) => {
+    const c = item.confidence < 40
+      ? { fill:'linear-gradient(90deg,#F5B8C8,#E87A99)', text:'#c0325a' }
+      : item.confidence < 65
+        ? { fill:'linear-gradient(90deg,#FFE4A0,#F5C842)', text:'#9a7d00' }
+        : { fill:'linear-gradient(90deg,#B5E5D8,#7DD5BF)', text:'#2a7a60' };
+    const statusClass = { flagged:'status-flagged', pending:'status-pending', approved:'status-approved' }[item.status];
+    const statusLabel = { flagged:'⚠️ Flagged', pending:'⏳ Pending', approved:'✅ Approved' }[item.status];
+    return `<div class="review-item">
+      <div class="review-emoji">${item.emoji}</div>
+      <div class="review-info">
+        <div class="review-name">${item.name}</div>
+        <div class="review-reason">${item.reason}</div>
+        <div class="confidence-row">
+          <span class="confidence-label">AI confidence</span>
+          <div class="confidence-bar-bg">
+            <div class="confidence-bar-fill" style="width:${item.confidence}%;background:${c.fill};"></div>
+          </div>
+          <span class="confidence-val" style="color:${c.text}">${item.confidence}%</span>
+        </div>
+      </div>
+      <span class="review-status ${statusClass}">${statusLabel}</span>
+      <div class="review-actions">
+        <button class="action-btn btn-approve" onclick="reviewAction(${idx},'approve')">✅ อนุมัติ</button>
+        <button class="action-btn btn-edit" onclick="reviewAction(${idx},'edit')">✏️ แก้ไข</button>
+        <button class="action-btn btn-delete" onclick="reviewAction(${idx},'delete')">🗑️ ลบ</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function reviewAction(idx, action) {
+  if (action === 'delete') { reviewItems.splice(idx, 1); renderReviewQueue(); return; }
+  if (action === 'approve') reviewItems[idx].status = 'approved';
+  else if (action === 'edit') {
+    const n = prompt('แก้ไขชื่อร้าน:', reviewItems[idx].name);
+    if (n) reviewItems[idx].name = n;
+  }
+  renderReviewQueue();
+}
+
+// Area filter
+document.querySelectorAll('.area-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.area-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderTable(btn.dataset.area); // sets currentFilter + re-renders
+  });
+});
+
+// Scenario buttons
+document.querySelectorAll('.scenario-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.scenario-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderScenario(btn.dataset.scenario);
+  });
+});
+
+// AI chips
+document.querySelectorAll('.ai-chip').forEach(chip => {
+  chip.addEventListener('click', () => {
+    document.getElementById('aiInput').value = chip.dataset.q;
+    document.getElementById('aiInput').focus();
+  });
+});
+
+function handleAiSend() {
+  const input = document.getElementById('aiInput');
+  const box = document.getElementById('aiResponseBox');
+  if (!input.value.trim()) return;
+  box.classList.remove('visible');
+  box.innerHTML = '<em style="color:var(--text-muted)">🤖 กำลังคิด...</em>';
+  box.classList.add('visible');
+  setTimeout(() => {
+    box.innerHTML = [
+      '<p style="margin-bottom:8px">ขอบคุณสำหรับคำถาม! 🤖 ข้อมูลนี้มาจากการ scrape ข้อมูลจาก Google Maps, Wongnai และ Pantip โดยอัตโนมัติ</p>',
+      '<p style="margin-bottom:8px">จากข้อมูลที่มี AI ได้วิเคราะห์และให้คะแนนแต่ละร้านตามเกณฑ์ 5 มิติ ได้แก่ ความปลอดภัย ราคา ความเร็ว บรรยากาศ และรีวิว</p>',
+      '<p>หากต้องการข้อมูลเพิ่มเติม กรุณาระบุโซนหรือประเภทอาหารที่ต้องการ เพื่อผลลัพธ์ที่แม่นยำขึ้น ✨</p>',
+    ].join('');
+  }, 900);
+}
+document.getElementById('aiSendBtn').addEventListener('click', handleAiSend);
+document.getElementById('aiInput').addEventListener('keydown', e => {
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); handleAiSend(); }
+});
+
+// Scraping button
+document.getElementById('scrapingBtn').addEventListener('click', function() {
+  if (this.classList.contains('loading')) return;
+  this.classList.add('loading');
+  this.querySelector('.scraping-label').textContent = ' กำลัง Scraping...';
+  setTimeout(() => {
+    this.classList.remove('loading');
+    this.querySelector('.scraping-label').textContent = '🕷️ เริ่ม Scraping ข้อมูลใหม่';
+    alert('✅ Scraping เสร็จสิ้น!\nพบร้านใหม่ 3 ร้าน · อัปเดตข้อมูล 7 ร้าน · เพิ่มใน Review Queue 2 ร้าน');
+  }, 3000);
+});
+
+// Sticky nav IntersectionObserver
+const navLinks = document.querySelectorAll('.nav-link');
+const navObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      navLinks.forEach(l => l.classList.remove('active'));
+      const a = document.querySelector(`.nav-link[href="#${entry.target.id}"]`);
+      if (a) a.classList.add('active');
+    }
+  });
+}, { rootMargin: '-40% 0px -50% 0px' });
+document.querySelectorAll('section[id]').forEach(s => navObserver.observe(s));
+
+// Scroll fade-up for compare cards
+const fadeObserver = new IntersectionObserver(entries => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      entry.target.style.opacity = '0';
+      entry.target.style.transform = 'translateY(20px)';
+      entry.target.style.transition = `opacity 0.5s ease ${i * 0.05}s, transform 0.5s ease ${i * 0.05}s`;
+      requestAnimationFrame(() => {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      });
+      fadeObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.compare-card, .stat-card').forEach(el => fadeObserver.observe(el));
+
+// Init
+renderTable('all');
+renderScenario('safe');
+renderReviewQueue();
+</script>
+</body>
+</html>
